@@ -19,7 +19,16 @@ def get_audio_features(data, sr):
 
     rms = librosa.feature.rms(y = data)
     zcr = librosa.feature.zero_crossing_rate(y = data)
-
+    pitch = librosa.yin(y = data,fmin = 50, fmax=500,sr = sr)
+    voiced_pitch = pitch[(pitch>55) & (pitch<495)]
+    if(len(voiced_pitch)>0):
+        pitch_mean = np.mean(voiced_pitch)
+        pitch_std = np.std(voiced_pitch)
+        pitch_range = np.max(voiced_pitch) - np.min(voiced_pitch)
+    else:
+        pitch_mean = 0.0
+        pitch_std = 0.0
+        pitch_range = 0.0
     
     rms_mean = np.mean(rms, axis = 1)
     rms_std = np.std(rms, axis = 1)
@@ -32,7 +41,8 @@ def get_audio_features(data, sr):
 	        delta_mean, delta_std,
 	        delta2_mean, delta2_std,
             rms_mean, rms_std,
-            zcr_mean, zcr_std
+            zcr_mean, zcr_std,
+            pitch_mean,pitch_std,pitch_range
         )
     )
     

@@ -6,3 +6,4 @@ seaborn
 kagglehub
 psutil
 xgboost
+optuna
